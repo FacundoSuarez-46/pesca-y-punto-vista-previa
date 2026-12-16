@@ -1,0 +1,135 @@
+/* Secciones de la portada: beneficios, recomendador, señuelos, especie, qué recibís, preguntas. */
+
+/* beneficios */
+.pyp-beneficios { background: var(--pyp-crema); padding-block: clamp(1.75rem, 5vw, 2.5rem); }
+.pyp-beneficios__lista { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+.pyp-beneficio { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.pyp-beneficio__icono { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--pyp-verde); color: var(--pyp-dorado); }
+.pyp-beneficio__texto { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.3; }
+.pyp-beneficio__texto strong { font-weight: 800; font-size: 1.0625rem; }
+.pyp-beneficio__texto span { color: var(--pyp-suave); }
+.pyp-beneficio:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .pyp-beneficios__lista { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 1.5rem; }
+  .pyp-beneficio { flex-direction: row; align-items: center; gap: 0.85rem; }
+  .pyp-beneficio:last-child:nth-child(odd) { grid-column: auto; }
+}
+
+/* recomendador */
+.pyp-reco__caja { max-width: 40rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2rem); border-radius: 28px; background: rgba(244, 236, 223, 0.08);  background: color-mix(in srgb, var(--pyp-crema) 8%, transparent); border: 1px solid rgba(244, 236, 223, 0.22);  border: 1px solid color-mix(in srgb, var(--pyp-crema) 22%, transparent); }
+.pyp-reco__progreso { margin: 0 0 0.75rem; font-weight: 800; color: var(--pyp-dorado); }
+.pyp-reco__paso { border: 0; margin: 0; padding: 0; min-width: 0; animation: pyp-entra 0.4s var(--pyp-ease); }
+.pyp-reco__paso[hidden] { display: none; }
+@keyframes pyp-entra { from { opacity: 0; transform: translateX(12px); } }
+.pyp-reco__pregunta { font-family: var(--pyp-fuente-titulo); font-weight: 700; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.15; margin-bottom: 1rem; padding: 0; }
+.pyp-reco__opciones { display: grid; gap: 0.65rem; }
+.pyp-reco__op { min-height: 60px; padding: 0.75rem 1.1rem; text-align: left; border-radius: var(--pyp-radio-chico); border: 2px solid rgba(244, 236, 223, 0.45);  border: 2px solid color-mix(in srgb, var(--pyp-crema) 45%, transparent); background: transparent; color: var(--pyp-crema); font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, transform 0.15s; }
+.pyp-reco__op:hover { background: rgba(244, 236, 223, 0.12);  background: color-mix(in srgb, var(--pyp-crema) 12%, transparent); border-color: var(--pyp-crema); }
+.pyp-reco__op:active { transform: scale(0.98); }
+.pyp-reco__op.is-elegida { background: var(--pyp-dorado); border-color: var(--pyp-dorado); color: var(--pyp-marino); }
+@media (min-width: 560px) { .pyp-reco__opciones { grid-template-columns: 1fr 1fr; } }
+.pyp-reco__atras, .pyp-reco__reiniciar { margin-top: 0.75rem; background: none; border: 0; color: var(--pyp-crema); cursor: pointer; font-size: 1.0625rem; }
+.pyp-reco__resultado { animation: pyp-entra-suave 0.3s ease-out; outline: none; }
+@keyframes pyp-entra-suave { from { opacity: 0.4; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pyp-reco__resultado, .pyp-reco__paso { animation: none; opacity: 1; transform: none; } }
+.pyp-reco__kicker { margin: 0; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pyp-dorado); }
+.pyp-reco__pack { font-size: clamp(2rem, 8vw, 2.75rem); text-transform: uppercase; margin: 0.25rem 0 0.5rem; }
+.pyp-reco__datos { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.pyp-reco__porque { font-size: 1.125rem; }
+.pyp-reco__nota { padding: 0.75rem 1rem; border-radius: 12px; background: rgba(233, 166, 38, 0.18);  background: color-mix(in srgb, var(--pyp-dorado) 18%, transparent); border-left: 4px solid var(--pyp-dorado); }
+.pyp-reco__acciones { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+.pyp-reco__acciones form { margin: 0; }
+.pyp-reco__opcional { margin: 1.25rem 0 0; text-align: center; color: rgba(244, 236, 223, 0.85);  color: color-mix(in srgb, var(--pyp-crema) 85%, transparent); }
+.pyp-reco__opcional a { font-weight: 800; }
+.pyp-reco__nojs { font-size: 1.125rem; }
+
+/* señuelos: tarjeta educativa (portada y «Qué trae el pack»). Compacta en celular, vertical en pantallas grandes. */
+.pyp-senuelos__grilla { display: grid; gap: 0.85rem; grid-template-columns: minmax(0, 1fr); max-width: 40rem; margin-inline: auto; }
+.pyp-senuelo { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 0.9rem; align-items: start; padding: 0.75rem; background: #fff; border-radius: var(--pyp-radio); box-shadow: var(--pyp-sombra); border: 1px solid rgba(14, 59, 46, 0.12);  border: 1px solid color-mix(in srgb, var(--pyp-verde) 12%, transparent); }
+.pyp-senuelo__media { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--pyp-crema); }
+.pyp-senuelo__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.75); }
+.pyp-senuelo__sin-imagen { display: grid; place-items: center; height: 100%; color: rgba(14, 59, 46, 0.5);  color: color-mix(in srgb, var(--pyp-verde) 50%, transparent); }
+.pyp-senuelo__cant { position: absolute; top: 0.35rem; right: 0.35rem; padding: 0 0.6rem; border-radius: 999px; background: var(--pyp-dorado); color: var(--pyp-marino); font-weight: 800; font-size: 1rem; line-height: 1.6; }
+.pyp-senuelo__cabecera { min-width: 0; display: grid; gap: 0.2rem; align-content: start; }
+.pyp-senuelo__cabecera h3 { font-size: 1.3rem; }
+.pyp-senuelo__cabecera h3 a { text-decoration: none; }
+.pyp-senuelo__tipo { margin: 0; font-weight: 800; font-size: 1rem; color: var(--pyp-naranja-texto); text-transform: capitalize; }
+.pyp-senuelo__funcion { margin: 0; font-size: 1rem; line-height: 1.35; }
+.pyp-senuelo__packs { margin: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.pyp-senuelo__packs > span { font-weight: 800; }
+.pyp-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.8rem; border-radius: 999px; background: var(--pyp-arena); color: var(--pyp-verde); font-weight: 800; text-decoration: none; font-size: 1rem; }
+.pyp-chip:hover { background: var(--pyp-dorado); color: var(--pyp-marino); }
+.pyp-senuelo__mas { grid-column: 1 / -1; margin-top: 0.6rem; }
+.pyp-senuelo__mas > summary { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 52px; padding: 0 1rem; border: 2px solid var(--pyp-verde); border-radius: var(--pyp-radio-chico); color: var(--pyp-verde); font-weight: 800; font-size: 1.0625rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.pyp-senuelo__mas > summary::-webkit-details-marker { display: none; }
+.pyp-senuelo__mas > summary .pyp-icon { transition: transform 0.25s var(--pyp-ease); }
+.pyp-senuelo__mas[open] > summary { background: var(--pyp-verde); color: var(--pyp-crema); }
+.pyp-senuelo__mas[open] > summary .pyp-icon { transform: rotate(45deg); }
+.pyp-senuelo__detalle { display: grid; gap: 0.75rem; padding-top: 0.85rem; }
+.pyp-senuelo__datos { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding-bottom: 0.65rem; border-bottom: 1px solid rgba(14, 59, 46, 0.14);  border-bottom: 1px solid color-mix(in srgb, var(--pyp-verde) 14%, transparent); }
+.pyp-senuelo__datos div { display: flex; gap: 0.35rem; }
+.pyp-senuelo__datos dt { color: var(--pyp-suave); }
+.pyp-senuelo__datos dt::after { content: ":"; }
+.pyp-senuelo__datos dd { margin: 0; font-weight: 800; }
+.pyp-senuelo__uso { margin: 0; display: grid; gap: 0.15rem; }
+.pyp-senuelo__uso dt { font-weight: 800; margin-top: 0.5rem; }
+.pyp-senuelo__uso dd { margin: 0; }
+.pyp-senuelo__video video { width: 100%; border-radius: 12px; background: #000; }
+.pyp-senuelo__video p { margin: 0.4rem 0 0; color: var(--pyp-suave); }
+@media (min-width: 750px) {
+  .pyp-senuelos__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; gap: 1.25rem; }
+  .pyp-senuelo { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .pyp-senuelo__media { aspect-ratio: 4 / 3; border-radius: 0; }
+  .pyp-senuelo__media img { transform: none; }
+  .pyp-senuelo__cabecera { padding: 1rem 1.25rem 0; }
+  .pyp-senuelo__cabecera h3 { font-size: 1.5rem; }
+  .pyp-senuelo__mas { margin: 0.75rem 1.25rem 1.25rem; }
+}
+@media (min-width: 960px) { .pyp-senuelos__grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 1.5rem; } }
+
+/* especie */
+.pyp-especie__item { display: grid; gap: 1.25rem; max-width: 62rem; margin-inline: auto; }
+.pyp-especie__item + .pyp-especie__item { margin-top: 3rem; }
+.pyp-especie__media { margin: 0; border-radius: var(--pyp-radio); overflow: hidden; background: var(--pyp-petroleo); }
+.pyp-especie__media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.pyp-especie__media figcaption { padding: 0.6rem 1rem; font-size: 1rem; background: rgba(0, 0, 0, 0.35);  background: color-mix(in srgb, #000 35%, transparent); }
+.pyp-especie__texto h3 { font-size: clamp(2rem, 7vw, 3rem); }
+.pyp-especie__estado { display: inline-block; margin: 0.5rem 0; padding: 0.15rem 0.8rem; border-radius: 999px; background: var(--pyp-dorado); color: var(--pyp-marino); font-weight: 800; }
+.pyp-especie__cuerpo { font-size: 1.1875rem; color: rgba(244, 236, 223, 0.92);  color: color-mix(in srgb, var(--pyp-crema) 92%, transparent); }
+@media (min-width: 860px) {
+  .pyp-especie__item { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3rem; }
+  .pyp-especie__media img { aspect-ratio: 16 / 10; }
+}
+
+/* qué recibís */
+.pyp-recibis__lista { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.9rem; }
+.pyp-recibis__item h3 { font-size: 1.25rem; font-family: var(--pyp-fuente-titulo); margin: 0.65rem 0 0.25rem; }
+.pyp-recibis__item p { margin: 0; color: var(--pyp-suave); font-size: 1rem; }
+.pyp-recibis__icono { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--pyp-verde); color: var(--pyp-dorado); }
+.pyp-recibis__img { margin: 0; border-radius: 16px; overflow: hidden; background: var(--pyp-crema); position: relative; }
+.pyp-recibis__img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pyp-recibis__img figcaption { position: absolute; left: 0.4rem; bottom: 0.4rem; padding: 0 0.6rem; border-radius: 999px; background: rgba(14, 59, 46, 0.88);  background: color-mix(in srgb, var(--pyp-verde) 88%, transparent); color: var(--pyp-crema); font-size: 1rem; font-weight: 700; }
+@media (min-width: 720px) { .pyp-recibis__lista { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.75rem; } }
+
+/* preguntas */
+.pyp-faq__wrap { max-width: 50rem; }
+.pyp-faq__item { background: #fff; border-radius: var(--pyp-radio-chico); border: 1px solid rgba(14, 59, 46, 0.14);  border: 1px solid color-mix(in srgb, var(--pyp-verde) 14%, transparent); margin-bottom: 0.65rem; overflow: hidden; }
+.pyp-faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0.6rem 1.1rem; font-weight: 800; font-size: 1.125rem; cursor: pointer; list-style: none; }
+.pyp-faq__item summary::-webkit-details-marker { display: none; }
+.pyp-faq__item summary .pyp-icon { transition: transform 0.25s var(--pyp-ease); color: var(--pyp-naranja-texto); }
+.pyp-faq__item[open] summary .pyp-icon { transform: rotate(45deg); }
+.pyp-faq__item[open] { border-color: var(--pyp-verde); }
+.pyp-faq__respuesta { padding: 0 1.1rem 1.1rem; }
+.pyp-faq__respuesta > :last-child { margin-bottom: 0; }
+.pyp-faq__wa { text-align: center; margin-top: 1.5rem; }
+
+/* por qué un pack */
+.pyp-porque__lista { list-style: none; display: grid; gap: 0.85rem; max-width: 56rem; margin-inline: auto; }
+.pyp-porque__item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; background: #fff; border-radius: var(--pyp-radio); border: 1px solid rgba(14, 59, 46, 0.14); }
+.pyp-porque__numero { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pyp-verde); color: var(--pyp-dorado); font-family: var(--pyp-fuente-titulo); font-weight: 700; font-size: 1.3rem; }
+.pyp-porque__item h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+.pyp-porque__item p { margin: 0; color: var(--pyp-suave); }
+@media (min-width: 800px) { .pyp-porque__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pyp-porque__item { flex-direction: column; } }
+.pyp-senuelo__simple { margin: 0; font-weight: 800; font-size: 1.0625rem; color: var(--pyp-verde); }
+.pyp-galeria__leyenda { margin: 0.6rem 0 0; font-size: 1rem; color: var(--pyp-suave); }
+.pyp-reco__paraquien { margin: 0 0 0.75rem; color: rgba(244, 236, 223, 0.9); font-style: italic; }

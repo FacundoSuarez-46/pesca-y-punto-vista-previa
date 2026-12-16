@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="Dibujo de ejemplo de un señuelo">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a55"/><stop offset=".55" stop-color="#ff5a1f"/><stop offset="1" stop-color="#a33009"/></linearGradient>
+  </defs>
+  <path d="M40 110C110 40 300 28 430 70L520 110 430 150C300 192 110 180 40 110Z" fill="url(#c)"/>
+  <path d="M520 110L610 62C600 92 600 128 610 158Z" fill="#a33009"/>
+  <path d="M170 60c20 30 20 70 0 100M230 52c20 36 20 84 0 116M290 52c20 36 20 84 0 116" stroke="#0b2545" stroke-opacity=".5" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="120" cy="98" r="14" fill="#f4ecdf"/><circle cx="123" cy="98" r="6" fill="#141a19"/>
+  <path d="M250 176v22M250 198l-10 10M250 198l10 10" stroke="#e7dac1" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

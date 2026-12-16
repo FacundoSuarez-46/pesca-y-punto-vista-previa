@@ -1,0 +1,181 @@
+/* PESCA Y PUNTO — base: variables, reset, tipografía, botones, cabecera, pie y WhatsApp.
+   Mobile first. Texto mínimo 16 px. Áreas táctiles mínimo 48 px. */
+
+:root {
+  --pyp-suave: #52625b;
+  --pyp-blanco: #fff;
+  --pyp-fuente-titulo: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --pyp-fuente-texto: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pyp-radio: 20px;
+  --pyp-radio-chico: 14px;
+  --pyp-ancho: 1200px;
+  --pyp-margen: clamp(1rem, 5vw, 2rem);
+  --pyp-seccion: clamp(3rem, 9vw, 6rem);
+  --pyp-sombra: 0 1px 2px rgb(14 59 46 / 0.08), 0 10px 30px -12px rgb(14 59 46 / 0.28);
+  --pyp-header-alto: 64px;
+  --pyp-sticky-alto: 0px;
+  --pyp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--pyp-header-alto) + 12px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--pyp-crema);
+  color: var(--pyp-carbon);
+  font-family: var(--pyp-fuente-texto);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.pyp-overflow { overflow: hidden; }
+[hidden] { display: none !important; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--pyp-fuente-titulo); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 9vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 6vw, 2.75rem); }
+h3 { font-size: clamp(1.3rem, 4vw, 1.6rem); }
+:focus-visible { outline: 3px solid var(--pyp-dorado); outline-offset: 3px; border-radius: 4px; }
+.pyp-oscuro :focus-visible { outline-color: var(--pyp-crema); }
+.pyp-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pyp-skip { position: absolute; left: 0.5rem; top: -4rem; z-index: 100; background: var(--pyp-dorado); color: var(--pyp-marino); padding: 0.75rem 1rem; border-radius: 10px; font-weight: 800; }
+.pyp-skip:focus { top: 0.5rem; }
+.pyp-main:focus { outline: none; }
+.pyp-icon { flex: none; }
+
+/* contenedores y secciones */
+.pyp-wrap { width: 100%; max-width: var(--pyp-ancho); margin-inline: auto; padding-inline: var(--pyp-margen); }
+.pyp-seccion { padding-block: var(--pyp-seccion); }
+.pyp-seccion--arena { background: var(--pyp-arena); }
+.pyp-oscuro { background: var(--pyp-verde); color: var(--pyp-crema); }
+.pyp-oscuro--petroleo { background: var(--pyp-petroleo); }
+.pyp-cabecera { max-width: 40rem; margin: 0 auto clamp(1.75rem, 5vw, 3rem); text-align: center; }
+.pyp-cabecera h2 { margin-top: 0.5rem; }
+.pyp-cabecera p { margin: 1rem 0 0; font-size: 1.125rem; color: var(--pyp-suave); }
+.pyp-oscuro .pyp-cabecera p { color: rgba(244, 236, 223, 0.82);  color: color-mix(in srgb, var(--pyp-crema) 82%, transparent); }
+.pyp-eyebrow { display: inline-block; font-weight: 800; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pyp-naranja-texto); }
+.pyp-oscuro .pyp-eyebrow { color: var(--pyp-dorado); }
+.pyp-punto { color: var(--pyp-naranja); }
+.pyp-tbc { display: inline; padding: 0.05em 0.5em; box-decoration-break: clone; -webkit-box-decoration-break: clone; border-radius: 999px; background: var(--pyp-arena); color: var(--pyp-naranja-texto); font-weight: 800; border: 1px solid rgba(163, 48, 9, 0.4);  border: 1px solid color-mix(in srgb, var(--pyp-naranja-texto) 40%, transparent); font-size: 1rem; white-space: nowrap; }
+.pyp-oscuro .pyp-tbc { background: rgba(244, 236, 223, 0.14);  background: color-mix(in srgb, var(--pyp-crema) 14%, transparent); color: var(--pyp-crema); border-color: rgba(244, 236, 223, 0.4);  border-color: color-mix(in srgb, var(--pyp-crema) 40%, transparent); }
+
+/* botones */
+.pyp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 52px; padding: 0.7rem 1.4rem;
+  border: 2px solid transparent; border-radius: var(--pyp-radio-chico);
+  font-family: var(--pyp-fuente-texto); font-size: 1.0625rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; text-align: center; text-decoration: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s var(--pyp-ease), box-shadow 0.2s, background-color 0.2s, color 0.2s;
+}
+.pyp-btn:active { transform: scale(0.97); }
+.pyp-btn--primario { background: var(--pyp-dorado); color: var(--pyp-marino); box-shadow: 0 6px 18px -8px rgb(233 166 38 / 0.9); }
+.pyp-btn--primario:hover { background: #ecb140;  background: color-mix(in srgb, var(--pyp-dorado) 88%, #fff); }
+.pyp-btn--secundario { background: transparent; color: var(--pyp-verde); border-color: var(--pyp-verde); }
+.pyp-btn--secundario:hover { background: rgba(14, 59, 46, 0.08);  background: color-mix(in srgb, var(--pyp-verde) 8%, transparent); }
+.pyp-oscuro .pyp-btn--secundario, .pyp-btn--claro { color: var(--pyp-crema); border-color: rgba(244, 236, 223, 0.7);  border-color: color-mix(in srgb, var(--pyp-crema) 70%, transparent); }
+.pyp-oscuro .pyp-btn--secundario:hover { background: rgba(244, 236, 223, 0.12);  background: color-mix(in srgb, var(--pyp-crema) 12%, transparent); }
+.pyp-btn--bloque { width: 100%; }
+.pyp-btn[disabled], .pyp-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+.pyp-btn.is-cargando { position: relative; color: transparent !important; pointer-events: none; }
+.pyp-btn.is-cargando::after { content: ""; position: absolute; width: 22px; height: 22px; border: 3px solid var(--pyp-marino); border-right-color: transparent; border-radius: 50%; animation: pyp-giro 0.7s linear infinite; }
+.pyp-btn.is-ok { animation: pyp-pulso 0.5s var(--pyp-ease); }
+@keyframes pyp-giro { to { transform: rotate(360deg); } }
+@keyframes pyp-pulso { 40% { transform: scale(1.04); } }
+.pyp-link { color: inherit; font-weight: 800; text-underline-offset: 0.2em; text-decoration-thickness: 2px; display: inline-flex; align-items: center; min-height: 48px; }
+
+/* cabecera */
+.pyp-anuncio { background: var(--pyp-marino); color: var(--pyp-crema); text-align: center; font-size: 1rem; font-weight: 700; padding: 0.55rem var(--pyp-margen); }
+.pyp-anuncio a { text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.pyp-header { position: sticky; top: 0; z-index: 40; background: rgba(14, 59, 46, 0.96);  background: color-mix(in srgb, var(--pyp-verde) 96%, transparent); color: var(--pyp-crema); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid rgba(244, 236, 223, 0.12);  border-bottom: 1px solid color-mix(in srgb, var(--pyp-crema) 12%, transparent); }
+.pyp-header__fila { display: flex; align-items: center; gap: 0.5rem; min-height: var(--pyp-header-alto); }
+.pyp-header__logo { display: inline-flex; align-items: center; min-height: 48px; margin-right: auto; }
+.pyp-header__logo img { height: 28px; width: auto; }
+.pyp-nav { display: none; }
+.pyp-nav__lista { display: flex; gap: 0.25rem; list-style: none; }
+.pyp-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.9rem; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.pyp-nav a:hover { background: rgba(244, 236, 223, 0.12);  background: color-mix(in srgb, var(--pyp-crema) 12%, transparent); }
+.pyp-iconbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 48px; min-height: 48px; padding: 0 0.6rem; border: 0; border-radius: 12px; background: transparent; color: inherit; font-weight: 800; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pyp-iconbtn:hover { background: rgba(244, 236, 223, 0.12);  background: color-mix(in srgb, var(--pyp-crema) 12%, transparent); }
+.pyp-cuenta { position: absolute; top: 2px; right: 0; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: var(--pyp-dorado); color: var(--pyp-marino); font-size: 1rem; line-height: 22px; font-weight: 800; text-align: center; transition: transform 0.3s var(--pyp-ease); }
+.pyp-cuenta[hidden] { display: none; }
+.pyp-cuenta.is-rebote { animation: pyp-pulso 0.5s var(--pyp-ease); }
+.pyp-menu { position: relative; }
+.pyp-menu > summary { list-style: none; }
+.pyp-menu > summary::-webkit-details-marker { display: none; }
+.pyp-menu__panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(88vw, 20rem); padding: 0.5rem; background: var(--pyp-verde); border: 1px solid rgba(244, 236, 223, 0.2);  border: 1px solid color-mix(in srgb, var(--pyp-crema) 20%, transparent); border-radius: var(--pyp-radio); box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.5); }
+.pyp-menu__panel ul { list-style: none; }
+.pyp-menu__panel a { display: flex; align-items: center; min-height: 52px; padding: 0 1rem; border-radius: 12px; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.pyp-menu__panel a:hover { background: rgba(244, 236, 223, 0.12);  background: color-mix(in srgb, var(--pyp-crema) 12%, transparent); }
+@media (min-width: 860px) {
+  .pyp-nav { display: block; }
+  .pyp-menu { display: none; }
+  .pyp-header__logo img { height: 32px; }
+}
+
+/* pie */
+.pyp-footer { background: var(--pyp-verde); color: var(--pyp-crema); padding-block: clamp(2.5rem, 7vw, 4rem) 1.5rem; }
+.pyp-footer a { text-underline-offset: 0.2em; }
+.pyp-footer__grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+.pyp-footer__marca img { height: 40px; width: auto; margin-bottom: 1rem; }
+.pyp-footer__marca p { max-width: 24rem; color: rgba(244, 236, 223, 0.85);  color: color-mix(in srgb, var(--pyp-crema) 85%, transparent); }
+.pyp-footer h2 { font-family: var(--pyp-fuente-texto); font-size: 1rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pyp-dorado); margin-bottom: 0.5rem; }
+.pyp-footer ul { list-style: none; }
+.pyp-footer li a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; text-decoration: none; font-weight: 600; }
+.pyp-footer li a:hover { text-decoration: underline; }
+.pyp-footer__arrepentimiento { display: inline-flex; margin-top: 0.5rem; }
+.pyp-footer__legal { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(244, 236, 223, 0.2);  border-top: 1px solid color-mix(in srgb, var(--pyp-crema) 20%, transparent); display: grid; gap: 0.5rem; font-size: 1rem; color: rgba(244, 236, 223, 0.85);  color: color-mix(in srgb, var(--pyp-crema) 85%, transparent); }
+.pyp-footer__legal p { margin: 0; }
+.pyp-footer__nota { font-size: 1rem; }
+@media (min-width: 720px) { .pyp-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; } }
+
+/* WhatsApp flotante: discreto, sobre la barra fija de la ficha */
+.pyp-wa-float {
+  display: none; /* en celular el WhatsApp va en la cabecera: no flota nada sobre el contenido */
+  position: fixed; right: max(0.75rem, env(safe-area-inset-right)); bottom: calc(0.75rem + var(--pyp-sticky-alto) + env(safe-area-inset-bottom));
+  z-index: 30; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  background: var(--pyp-verde); color: var(--pyp-crema); border: 2px solid rgba(244, 236, 223, 0.55);  border: 2px solid color-mix(in srgb, var(--pyp-crema) 55%, transparent);
+  box-shadow: 0 8px 24px -6px rgb(0 0 0 / 0.45); text-decoration: none; font-weight: 800;
+  transition: bottom 0.3s var(--pyp-ease), transform 0.2s;
+}
+.pyp-wa-float:active { transform: scale(0.95); }
+body.pyp-drawer-abierto .pyp-wa-float { display: none; }
+
+/* animaciones de entrada: solo si hay JS y se permite movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-pyp-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--pyp-ease), transform 0.6s var(--pyp-ease); transition-delay: var(--pyp-delay, 0ms); }
+  .js [data-pyp-reveal].is-visible { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* páginas de texto, 404, búsqueda */
+.pyp-pagina { max-width: 46rem; margin-inline: auto; padding-block: clamp(2rem, 6vw, 4rem); }
+.pyp-pagina h1 { font-size: clamp(2rem, 7vw, 3.25rem); margin-bottom: 1.5rem; }
+.pyp-prosa { font-size: 1.0625rem; }
+.pyp-prosa h2 { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
+.pyp-prosa h3 { margin: 1.5rem 0 0.5rem; }
+.pyp-prosa a { color: var(--pyp-naranja-texto); font-weight: 700; }
+.pyp-prosa ul, .pyp-prosa ol { padding-left: 1.25rem; margin-bottom: 1em; }
+.pyp-prosa li { margin-bottom: 0.4rem; }
+
+/* WhatsApp: menos de 750 px = ícono de 48 px en la cabecera fija; 750 px o más = botón flotante abajo a la derecha */
+.pyp-header__wa { background: rgba(244, 236, 223, 0.12); border: 2px solid rgba(244, 236, 223, 0.55); border-radius: 50%; padding: 0; }
+@media (max-width: 399px) { .pyp-menu > summary > span { display: none; } .pyp-header__fila { gap: 0.25rem; } }
+@media (min-width: 750px) {
+  .pyp-header__wa { display: none; }
+  .pyp-wa-float { display: inline-flex; }
+  /* margen derecho reservado para el botón: ningún texto, botón ni tarjeta queda debajo de él */
+  .pyp-wrap { width: calc(100% - 9rem); }
+  .pyp-footer { padding-bottom: 5rem; }
+}
